@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Shortener</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .description {
+            color: #7f8c8d;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .input-group {
+            display: flex;
+            margin-bottom: 15px;
+        }
+        
+        input[type="url"] {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 5px 0 0 5px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="url"]:focus {
+            border-color: #3498db;
+            outline: none;
+        }
+        
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 0 5px 5px 0;
+            padding: 0 20px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #2980b9;
+        }
+        
+        .result {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            background-color: #f8f9fa;
+        }
+        
+        .success {
+            border-left: 4px solid #2ecc71;
+        }
+        
+        .error {
+            border-left: 4px solid #e74c3c;
+        }
+        
+        .result-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .url-display {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .url-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .url-label {
+            font-weight: bold;
+            min-width: 80px;
+        }
+        
+        .url-value {
+            flex: 1;
+            word-break: break-all;
+        }
+        
+        .example {
+            background-color: #e8f4fc;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        
+        .example-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 600px) {
+            .input-group {
+                flex-direction: column;
+            }
+            
+            input[type="url"] {
+                border-radius: 5px;
+                margin-bottom: 10px;
+            }
+            
+            button {
+                border-radius: 5px;
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>URL Shortener</h1>
+        <p class="description">Shorten long URLs to make them easier to share</p>
+    </header>
+    
+    <main>
+        <div class="card">
+            <h2>Shorten Your URL</h2>
+            <p>Enter a valid URL below (e.g., https://example.com)</p>
+            
+            <div class="input-group">
+                <input type="url" id="url-input" placeholder="https://example.com" required>
+                <button id="shorten-btn">Shorten</button>
+            </div>
+            
+            <div id="result" class="result">
+                <div id="result-content"></div>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2>How It Works</h2>
+            <div class="example">
+                <div class="example-title">Example:</div>
+                <p>Enter a URL like <code>https://freecodecamp.org</code> and get a short URL like <code>https://short.ly/1</code></p>
+                <p>When someone visits the short URL, they'll be redirected to the original website.</p>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>Built for the <a href="https://freecodecamp.org" target="_blank">freeCodeCamp</a> Back End Development and APIs certification</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const urlInput = document.getElementById('url-input');
+            const shortenBtn = document.getElementById('shorten-btn');
+            const resultDiv = document.getElementById('result');
+            const resultContent = document.getElementById('result-content');
+            
+            shortenBtn.addEventListener('click', async function() {
+                const url = urlInput.value.trim();
+                
+                if (!url) {
+                    showResult('Please enter a URL', 'error');
+                    return;
+                }
+                
+                // Basic URL validation
+                try {
+                    new URL(url);
+                } catch (e) {
+                    showResult('Please enter a valid URL (e.g., https://example.com)', 'error');
+                    return;
+                }
+                
+                showResult('Processing...', '');
+                
+                try {
+                    const response = await fetch('/api/shorturl', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                        body: new URLSearchParams({ url }),
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.error) {
+                        showResult(`Error: ${data.error}`, 'error');
+                    } else {
+                        const shortUrl = `/api/shorturl/${data.short_url}`;
+                        const displayShortUrl = `https://short.ly/${data.short_url}`;
+                        
+                        const resultHTML = `
+                            <div class="result-title">✅ URL shortened successfully!</div>
+                            <div class="url-display">
+                                <div class="url-item">
+                                    <span class="url-label">Original:</span>
+                                    <span class="url-value"><a href="${data.original_url}" target="_blank">${data.original_url}</a></span>
+                                </div>
+                                <div class="url-item">
+                                    <span class="url-label">Short URL:</span>
+                                    <span class="url-value"><a href="${shortUrl}" target="_blank">${displayShortUrl}</a></span>
+                                </div>
+                            </div>
+                        `;
+                        
+                        showResult(resultHTML, 'success');
+                    }
+                } catch (err) {
+                    showResult(`Error: ${err.message}`, 'error');
+                }
+            });
+            
+            function showResult(message, type) {
+                resultContent.innerHTML = message;
+                resultDiv.className = 'result';
+                
+                if (type) {
+                    resultDiv.classList.add(type);
+                }
+                
+                resultDiv.style.display = 'block';
+            }
+            
+            // Allow pressing Enter to submit
+            urlInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    shortenBtn.click();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
