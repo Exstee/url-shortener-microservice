@@ -132,4 +132,3 @@ This project is part of the freeCodeCamp curriculum and is for educational purpo
 ## 🙏 Acknowledgments
 
 Built as part of the [freeCodeCamp Back End Development and APIs Certification](https://www.freecodecamp.org/learn/back-end-development-and-apis/).
-```
