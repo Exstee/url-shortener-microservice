@@ -1,4 +1,4 @@
-# 🔗 URL Shortener Microservice
+#  URL Shortener Microservice
 
 [![Node.js Version](https://img.shields.io/badge/node.js-18.x+-green?logo=node.js)](https://nodejs.org/)
 [![Express.js](https://img.shields.io/badge/express.js-4.x-blue?logo=express)](https://expressjs.com/)
@@ -6,7 +6,7 @@
 
 A lightweight URL shortener microservice built with Node.js and Express. Transform long URLs into short, easy-to-share links.
 
-## 🚀 Features
+##  Features
 
 - **URL Shortening**: Convert long URLs into short numeric codes
 - **Automatic Redirection**: Short links redirect to original destinations
@@ -14,7 +14,7 @@ A lightweight URL shortener microservice built with Node.js and Express. Transfo
 - **Simple API**: Easy-to-use REST endpoints
 - **Clean Interface**: User-friendly web interface for non-technical users
 
-## 📋 Quick Start
+##  Quick Start
 
 ### Prerequisites
 - Node.js 18.x or higher
@@ -38,7 +38,7 @@ npm start
 
 The application will be available at `http://localhost:3000`
 
-## 🛠️ API Usage
+##  API Usage
 
 ### Shorten a URL
 
@@ -67,7 +67,7 @@ Visiting this endpoint will redirect you to the original URL.
 
 **Example:** `GET /api/shorturl/1` → Redirects to `https://example.com`
 
-## 🌐 Web Interface
+##  Web Interface
 
 Access the web interface at `http://localhost:3000` to:
 
@@ -75,14 +75,14 @@ Access the web interface at `http://localhost:3000` to:
 - View your shortened URLs with clickable links
 - See examples of how to use the service
 
-## 🏗️ How It Works
+##  How It Works
 
 1. **Submission**: User provides a URL through the web form or API
 2. **Validation**: Server validates URL format and checks if domain exists
 3. **Storage**: URL is stored with a unique numeric ID
 4. **Redirection**: Short URL redirects to original destination
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 url-shortener/
@@ -94,14 +94,14 @@ url-shortener/
 └── README.md          # This file
 ```
 
-## 🔧 Technical Details
+##  Technical Details
 
 - **Backend**: Node.js with Express.js
 - **Validation**: Built-in URL validation + DNS lookup
 - **Storage**: In-memory storage (resets on server restart)
 - **Frontend**: Vanilla HTML, CSS, and JavaScript
 
-## ✅ FreeCodeCamp Requirements
+##  FreeCodeCamp Requirements
 
 This project satisfies all certification requirements:
 
@@ -110,13 +110,13 @@ This project satisfies all certification requirements:
 - [x] Handle invalid URLs with error response
 - [x] Validate URL format and domain existence
 
-## 🚨 Limitations
+##  Limitations
 
 - **In-memory storage**: URLs are lost when server restarts
 - **No analytics**: No tracking of click statistics
 - **Basic validation**: Limited to HTTP/HTTPS URLs
 
-## 🛣️ Roadmap
+##  Roadmap
 
 Potential enhancements for production use:
 - [ ] Database integration for persistent storage
@@ -125,10 +125,10 @@ Potential enhancements for production use:
 - [ ] URL expiration dates
 - [ ] User authentication and URL management
 
-## 📄 License
+##  License
 
 This project is part of the freeCodeCamp curriculum and is for educational purposes.
 
-## 🙏 Acknowledgments
+##  Acknowledgments
 
 Built as part of the [freeCodeCamp Back End Development and APIs Certification](https://www.freecodecamp.org/learn/back-end-development-and-apis/).
